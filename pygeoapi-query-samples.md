@@ -50,7 +50,7 @@
 
 ### Logical (and, or)
 
-WFi > 2000 AND CYt_Bldgs > 200
+#### AND (WFi > 2000 AND CYt_Bldgs > 200)
 
 ```
 {
