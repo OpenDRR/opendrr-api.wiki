@@ -50,7 +50,26 @@
 
 ### Logical (and, or)
 
-*COMING VERY SOON*
+WFi > 2000 AND CYt_Bldgs > 200
+
+```
+{
+  "query": {
+    "bool" : {
+      "must" : {
+        "range": {      
+            "properties.WFi": { "gt": 2000 }
+        }
+      },
+      "must_not" : {
+        "range" : {
+          "properties.CYt_Bldgs" : { "lte" : 200 }
+        }
+      }
+    }
+  }
+}
+```
 
 ### Spatial
 
