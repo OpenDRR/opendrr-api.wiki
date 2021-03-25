@@ -1,8 +1,8 @@
 ## Test dataset
 
-Geopackage: https://www.github.com/OpenDRR/data/raw/main/assets/data/bc/multi_hazard_threat/nhsl_hazard_threat_all_indicators_s_bc.gpkg
+* [Geopackage](https://www.github.com/OpenDRR/data/raw/main/assets/data/bc/multi_hazard_threat/nhsl_hazard_threat_all_indicators_s_bc.gpkg)
 
-OGC API Features: https://geo-api.dev.riskprofiler.ca/collections/nhsl_hazard_threat_all_indicators_s
+* [OGC API Features](https://geo-api.dev.riskprofiler.ca/collections/nhsl_hazard_threat_all_indicators_s)
 
 ## Sample queries
 
