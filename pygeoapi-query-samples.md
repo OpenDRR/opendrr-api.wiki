@@ -48,7 +48,7 @@
 }
 ```
 
-### Logical (and, or, 
+### Logical (and, or)
 
 *COMING VERY SOON*
 
