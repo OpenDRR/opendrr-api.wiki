@@ -10,6 +10,32 @@
 
 ### Comparison
 
+#### Range
+
+```
+{  
+     "query": {    
+         "range": {      
+             "properties.MHn_Intensity": {        
+                 "gte": 0.59,        
+                 "lte": 0.60      
+             }   
+         }  
+     }
+}
+```
+
+```
+{  
+    "query": {    
+        "range": {      
+            "properties.MHn_Intensity": {        
+                "gte": 0.59    
+            }   
+        }  
+    }
+}
+```
 
 ### Logical
 
