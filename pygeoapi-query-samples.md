@@ -48,7 +48,7 @@
 }
 ```
 
-### Logical (and, or)
+### Logical (AND, OR)
 
 #### AND (WFi > 2000 AND CYt_Bldgs > 200)
 
