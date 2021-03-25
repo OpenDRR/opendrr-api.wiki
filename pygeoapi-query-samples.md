@@ -71,6 +71,22 @@
 }
 ```
 
+#### OR 
+
+Identify all the places where at least considerable building damage could occur, considering earthquake, flood, fire or cyclone.
+
+Eqt_PGAt > 0.18 OR FLt_500 > 1.0 OR WFi > 2000 OR CYi_500 > 154
+
+```
+{
+  "query": {
+    "query_string": {
+      "query": "(properties.Eqt_PGAt > 0.18) OR (properties.FLt_500 > 1.0) OR (properties.WFi > 2000) OR (properties.CYi_500 > 154)"
+    }
+  }
+}
+```
+
 ### Spatial
 
 #### Nearest
