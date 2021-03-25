@@ -37,6 +37,17 @@
 }
 ```
 
+#### Equal
+```
+{  
+    "query": {    
+        "match": {      
+            "properties.MHt_Concrete" : 4.0    
+        }  
+    }
+}
+```
+
 ### Logical
 
 
