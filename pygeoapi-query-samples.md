@@ -52,7 +52,7 @@
 
 #### AND
 
-WFi > 2000 AND pruid= 59
+WFi > 2000 AND ername = 'Kootenay'
 
 ```
 {
@@ -65,7 +65,7 @@ WFi > 2000 AND pruid= 59
       },
       "must_not" : {
         "match" : {
-          "properties.pruid" : 59
+          "properties.ername" : "Kootenay"
         }
       }
     }
