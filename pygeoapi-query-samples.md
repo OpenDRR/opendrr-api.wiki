@@ -52,7 +52,7 @@
 
 #### AND
 
-WFi > 2000 AND CYt_Bldgs > 200
+WFi > 2000 AND pruid= 59
 
 ```
 {
@@ -60,12 +60,12 @@ WFi > 2000 AND CYt_Bldgs > 200
     "bool" : {
       "must" : {
         "range": {      
-            "properties.WFi": { "gt": 2000 }
+            "properties.WFi": { "gt": 16000 }
         }
       },
       "must_not" : {
-        "range" : {
-          "properties.CYt_Bldgs" : { "lte" : 200 }
+        "match" : {
+          "properties.pruid" : 59
         }
       }
     }
