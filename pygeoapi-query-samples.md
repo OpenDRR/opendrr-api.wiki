@@ -52,18 +52,18 @@
 
 #### AND
 
-WFi > 2000 AND ername = 'Kootenay'
+WFi < 1.0 AND ername = 'Kootenay'
 
 ```
 {
   "query": {
     "bool" : {
-      "must" : {
+      "must_not" : {
         "range": {      
-            "properties.WFi": { "gt": 16000 }
+            "properties.WFi": { "gt": 1.0 }
         }
       },
-      "must_not" : {
+      "must" : {
         "match" : {
           "properties.ername" : "Kootenay"
         }
