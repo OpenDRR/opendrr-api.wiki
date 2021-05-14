@@ -31,3 +31,53 @@ Can we use directory listing instead for fetch_csv_lfs also?  In case some repos
     "documentation_url": "https://developer.github.com/v3/repos/contents/#get-contents"
 }
 ```
+
+
+### GitHub Data API, base64-encoded blob
+
+_*Deprecated.*  There is a better, more direct way to download the file without dealing with base64 decoding._
+
+With directory listing downloaded as github-api/social-vulnerability.dir.json, e.g. the following excerpt:
+
+```json
+[
+  {
+    "name": "sovi_thresholds_2021.csv.xz",
+    "path": "social-vulnerability/sovi_thresholds_2021.csv.xz",
+    "sha": "1e57fa65a807041a8fdd81793dc82965c7f873a3",
+    "size": 1020,
+    "url": "https://api.github.com/repos/OpenDRR/model-inputs-xz/contents/social-vulnerability/sovi_thresholds_2021.csv.xz?ref=develop",
+    "html_url": "https://github.com/OpenDRR/model-inputs-xz/blob/develop/social-vulnerability/sovi_thresholds_2021.csv.xz",
+    "git_url": "https://api.github.com/repos/OpenDRR/model-inputs-xz/git/blobs/1e57fa65a807041a8fdd81793dc82965c7f873a3",
+    "download_url": "https://raw.githubusercontent.com/OpenDRR/model-inputs-xz/develop/social-vulnerability/sovi_thresholds_2021.csv.xz?token=AAJXHDGVU75KUM5OMM6EIVTATF4D6",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/OpenDRR/model-inputs-xz/contents/social-vulnerability/sovi_thresholds_2021.csv.xz?ref=develop",
+      "git": "https://api.github.com/repos/OpenDRR/model-inputs-xz/git/blobs/1e57fa65a807041a8fdd81793dc82965c7f873a3",
+      "html": "https://github.com/OpenDRR/model-inputs-xz/blob/develop/social-vulnerability/sovi_thresholds_2021.csv.xz"
+    }
+  }
+]
+```
+
+```bash
+$ jq -r '.[] | select(.name == "sovi_thresholds_2021.csv.xz") | ._links.git' github-api/social-vulnerability.dir.json
+https://api.github.com/repos/OpenDRR/model-inputs-xz/git/blobs/1e57fa65a807041a8fdd81793dc82965c7f873a3
+```
+
+or
+
+```bash
+$ jq -r '.[] | select(.name == "sovi_thresholds_2021.csv.xz") | .git_url' github-api/social-vulnerability.dir.json
+https://api.github.com/repos/OpenDRR/model-inputs-xz/git/blobs/1e57fa65a807041a8fdd81793dc82965c7f873a3
+```
+
+
+```bash
+  local blob=$(jq -r '.[] | select(.name == "sovi_thresholds_2021.csv.xz") | .git_url' $response)
+
+  curl -H "Authorization: token ${GITHUB_TOKEN}" -L "$blob" | \
+    jq -r '.content' | base64 -d > sovi_thresholds_2021.csv.xz
+
+  ls -l sovi_thresholds_2021.csv.xz
+```
