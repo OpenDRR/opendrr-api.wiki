@@ -1,5 +1,7 @@
 Welcome to the opendrr-api wiki!
 
+> TODO(Anthony): Move the following to their own qiki pages.
+
 ## Quick way to test python/add_data.sh during development
 
 ```bash
@@ -12,6 +14,10 @@ docker cp python/add_data.sh opendrr-api_python-opendrr_1:/usr/src/app/add_data.
 ---
 
 ## FAQ
+
+### Where are Elasticsearch data stored?  There is no docker volume associated with it?
+
+TODO
 
 ### Regarding `RUN mapfile -t ARRAY_NAME < <(jq -r '......' input.json)` ([Issue #111](https://github.com/OpenDRR/opendrr-api/issues/111))
 
@@ -32,3 +38,11 @@ For more information and workarounds (e.g. to get the error code), see the discu
 
 For our purposes though, I think jq errors not stopping the build is good. :-)
 It is probably also good to keep a log file and have add_data.sh automatically show warnings and errors at the end.
+
+
+## Notes on optimization, refactoring, testing, debugging, etc.
+
+    docker compose logs python-opendrr | egrep '\[add_data|maxresident'
+
+    docker compose logs pygeoapi-opendrr | grep '| NotFoundError' | uniq
+
