@@ -2,8 +2,8 @@
 
 From [#115](https://github.com/OpenDRR/opendrr-api/pull/115)
 
-* [https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html Install Elasticsearch with Docker | Elasticsearch Guide [7.13] | Elastic]
-* [https://www.elastic.co/guide/en/elastic-stack-get-started/current/get-started-docker.html Running the Elastic Stack on Docker | Getting Started [7.13] | Elastic]
+* [Install Elasticsearch with Docker | Elasticsearch Guide [7.13] | Elastic](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)
+* [Running the Elastic Stack on Docker | Getting Started [7.13] | Elastic](https://www.elastic.co/guide/en/elastic-stack-get-started/current/get-started-docker.html)
 
 ### Local exploration
 
@@ -81,4 +81,4 @@ foka@debian:~/OpenDRR/opendrr-api$ docker exec -it opendrr-api_elasticsearch-ope
 ```
 
 _0.cfe, _0.cfs, _0.si, etc., they are index file formats used in Apache Lucene, on which Elasticsearch is based.  For more information, see, for example:
-* [https://stackoverflow.com/questions/37817542/how-data-is-stored-physically-in-elastic-search elasticsearch - How data is stored physically in elastic search? - Stack Overflow]
+* [elasticsearch - How data is stored physically in elastic search? - Stack Overflow](https://stackoverflow.com/questions/37817542/how-data-is-stored-physically-in-elastic-search)
