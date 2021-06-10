@@ -7,6 +7,7 @@ Anthony’s notes
 * [About add_data.sh](https://github.com/OpenDRR/opendrr-api/wiki/About-add_data.sh)
 * [Fetching file from GitHub](https://github.com/OpenDRR/opendrr-api/wiki/Fetching-file-from-GitHub)
 * [Curl calls analysis](https://github.com/OpenDRR/opendrr-api/wiki/Curl-calls-analysis)
+* [Notes on Elasticsearch](https://github.com/OpenDRR/opendrr-api/wiki/Notes-on-Elasticsearch)
 
 ## See also
 
