@@ -1,0 +1,19 @@
+## Helpful commands to manipulate and verify key pairs
+
+1. To verify your key pair's fingerprint, for a key that was created on AWS:  
+    <tt>openssl pkcs8 -in _path_to_private_key_ -inform PEM -outform DER -topk8 -nocrypt | openssl sha1 -c</tt>  
+    See https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#verify-key-pair-fingerprints for more information
+    including commands for key pairs that were generated elsewhere.
+
+### Miscellaneous (no longer used...)
+
+1. To remove passphrase from an existing SSH key:
+    ```bash
+    ssh-genkey -p`
+    ```
+    See [unix - How do I remove the passphrase for the SSH key without having to create a new key? - Stack Overflow](https://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
+
+1. To convert SSH private key to PuTTY private key:
+    ```bash
+    puttygen NAME-id_rsa -o NAME-id_rsa.ppk -O private --ppk-param version=2
+    ```
