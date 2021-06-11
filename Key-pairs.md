@@ -9,7 +9,7 @@
 
 1. To remove passphrase from an existing SSH key:
     ```bash
-    ssh-genkey -p`
+    ssh-genkey -p
     ```
     See [unix - How do I remove the passphrase for the SSH key without having to create a new key? - Stack Overflow](https://stackoverflow.com/questions/112396/how-do-i-remove-the-passphrase-for-the-ssh-key-without-having-to-create-a-new-ke)
 
