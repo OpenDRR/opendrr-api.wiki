@@ -6,6 +6,9 @@
     ```
     See [ssh - How do I get the public key of a pem file? - Stack Overflow](https://stackoverflow.com/questions/38401719/how-do-i-get-the-public-key-of-a-pem-file)
 
+1. How to get the private key from a pem file?  
+   Answer: The .pem file _is_ the private key, and one that `ssh` can use directly!
+
 1. To verify your key pair's fingerprint, for a key that was created on AWS:  
     <tt>openssl pkcs8 -in _path_to_private_key_ -inform PEM -outform DER -topk8 -nocrypt | openssl sha1 -c</tt>  
     See https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#verify-key-pair-fingerprints for more information
