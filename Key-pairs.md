@@ -1,5 +1,11 @@
 ## Helpful commands to manipulate and verify key pairs
 
+1. To get the public key from a pem file:
+    ```
+    ssh-keygen -f private.pem -y > public.pub
+    ```
+    See [ssh - How do I get the public key of a pem file? - Stack Overflow](https://stackoverflow.com/questions/38401719/how-do-i-get-the-public-key-of-a-pem-file)
+
 1. To verify your key pair's fingerprint, for a key that was created on AWS:  
     <tt>openssl pkcs8 -in _path_to_private_key_ -inform PEM -outform DER -topk8 -nocrypt | openssl sha1 -c</tt>  
     See https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#verify-key-pair-fingerprints for more information
