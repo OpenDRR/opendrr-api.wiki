@@ -1,14 +1,23 @@
 
 * [GetObject - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-* [Calculating the S3 ETag for a local file - Teppen.io](https://teppen.io/2018/10/23/aws_s3_verify_etags/)
 * [Create New Page · OpenDRR/opendrr-api Wiki](https://github.com/OpenDRR/opendrr-api/wiki/_new)
 
 ## Verify checksum
 
+Amazon's official method: [Check the integrity of an object uploaded to Amazon S3](https://aws.amazon.com/premiumsupport/knowledge-center/data-integrity-s3/) which verifies the object's integrity during the upload with the use of the low-level `aws s3api put-object` command.
+
+But I want to use `aws s3 sync`.
+
 ### Get the ETag:
 
-```
+Can be fetched by using [ListObjectsV2 - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html):
+
+```bash
 $ aws s3api list-objects-v2 --bucket opendrr-api-prebuilt-cache-1 --profile opendrr-api-s3-reader
+```
+
+which returns the following JSON:
+```json
 {
     "Contents": [
         {
@@ -22,8 +31,24 @@ $ aws s3api list-objects-v2 --bucket opendrr-api-prebuilt-cache-1 --profile open
 }
 ```
 
-* [ListObjectsV2 - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
+To extract ETag from this JSON output with `jq`:
+
+```bash
+$ aws s3api list-objects-v2 --bucket opendrr-api-prebuilt-cache-1 --profile opendrr-api-s3-reader \
+    | jq -r '.Contents[] | select(.Key == "boundaries/opendrr-boundaries.sql").ETag'
+"20b8d16a40cbe5daf6f4d5dfd051840b-131"
+```
 
 ### Calculate MD5 checksum
-* [All about AWS S3 ETags - Teppen.io](https://teppen.io/2018/06/23/aws_s3_etags/)
-* [amazon web services - AWS S3 - Etag Sha256 instead of Md5 - Stack Overflow](https://stackoverflow.com/questions/44107504/aws-s3-etag-sha256-instead-of-md5)
+
+s3etag.sh: [A Bash script to compute ETag values for S3 multipart uploads on OS X](https://gist.github.com/emersonf/7413337#gistcomment-3244707) by @emersonf in Nov 2013, and revised for Linux by @skchronicles for Linux in Apr 2020.  This works AWESOME!
+```bash
+$ ./s3etag.sh 
+Usage: ./s3etag.sh file partSizeInMb
+$ ./s3etag.sh opendrr-boundaries.sql 8
+opendrr-boundaries.sql	20b8d16a40cbe5daf6f4d5dfd051840b-131
+```
+
+The s3etag.sh gist was referenced by a recent post (May 2020) [How to get the md5sum of a file on Amazon's S3 - Stack Overflow](https://stackoverflow.com/questions/1775816/how-to-get-the-md5sum-of-a-file-on-amazons-s3)
+
+[All about AWS S3 ETags - Teppen.io](https://teppen.io/2018/06/23/aws_s3_etags/) is another great write-up, but for some reasons, its Python implementation, [Calculating the S3 ETag for a local file - Teppen.io](https://teppen.io/2018/10/23/aws_s3_verify_etags/), returns wrong checksum result for the file I tested.
