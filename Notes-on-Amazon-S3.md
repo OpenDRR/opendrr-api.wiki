@@ -9,13 +9,23 @@
 * [Bucket policy examples - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
 * [An easier way to control access to AWS resources by using the AWS organization of IAM principals | AWS Security Blog](https://aws.amazon.com/blogs/security/control-access-to-aws-resources-by-using-the-aws-organization-of-iam-principals/)
 
-### Owner access
+### Owner access: `bucket-owner-full-control`
 
 * [Resolve 403 errors from S3 objects uploaded by other accounts](https://aws.amazon.com/premiumsupport/knowledge-center/s3-bucket-owner-access/)
+* [Controlling ownership of uploaded objects using S3 Object Ownership - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+
+### Miscellaneous links
+
+* InventoryAndAnalyticsExamplePolicy (See `dlemieux1` for example)
+* [Example walkthroughs: Managing access to your Amazon S3 resources - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.html)
 
 ## IAM
 
 * Make sure `s3:PutObjectAcl` is included in the IAM policy.  This does not need to be defined in the Bucket policy.
+
+* [Troubleshooting IAM policies - AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html)
+* [Permissions boundaries for IAM entities - AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html?icmpid=docs_iam_console)
+
 
 ## Pricing
 
@@ -75,3 +85,9 @@ opendrr-boundaries.sql	20b8d16a40cbe5daf6f4d5dfd051840b-131
 The s3etag.sh gist was referenced by a recent post (May 2020) [How to get the md5sum of a file on Amazon's S3 - Stack Overflow](https://stackoverflow.com/questions/1775816/how-to-get-the-md5sum-of-a-file-on-amazons-s3)
 
 [All about AWS S3 ETags - Teppen.io](https://teppen.io/2018/06/23/aws_s3_etags/) is another great write-up, but for some reasons, its Python implementation, [Calculating the S3 ETag for a local file - Teppen.io](https://teppen.io/2018/10/23/aws_s3_verify_etags/), returns wrong checksum result for the file I tested.
+
+
+## Miscellaneous links
+
+* [Amazon S3 actions - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html)
+* [Troubleshoot issues copying an object between S3 buckets](https://aws.amazon.com/premiumsupport/knowledge-center/s3-troubleshoot-copy-between-buckets/)
