@@ -1,6 +1,29 @@
+## Getting started: Configure AWS credential environment variables for use in other GitHub Actions
 
-* [GetObject - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-* [Create New Page · OpenDRR/opendrr-api Wiki](https://github.com/OpenDRR/opendrr-api/wiki/_new)
+* [aws-actions/configure-aws-credentials: Configure AWS credential environment variables for use in other GitHub Actions.](https://github.com/aws-actions/configure-aws-credentials)
+* [AWS Developer Forums: Possible to sync a single file with aws ...](https://forums.aws.amazon.com/thread.jspa?threadID=151139)
+* [sync — AWS CLI 1.19.96 Command Reference](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html)
+
+## Bucket policy
+
+* [Bucket policy examples - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html)
+* [An easier way to control access to AWS resources by using the AWS organization of IAM principals | AWS Security Blog](https://aws.amazon.com/blogs/security/control-access-to-aws-resources-by-using-the-aws-organization-of-iam-principals/)
+
+### Owner access
+
+* [Resolve 403 errors from S3 objects uploaded by other accounts](https://aws.amazon.com/premiumsupport/knowledge-center/s3-bucket-owner-access/)
+
+## IAM
+
+* Make sure `s3:PutObjectAcl` is included in the IAM policy.  This does not need to be defined in the Bucket policy.
+
+## Pricing
+
+* [Amazon S3 Simple Storage Service Pricing - Amazon Web Services](https://aws.amazon.com/s3/pricing/)
+
+### Cost-saving opportunities?
+
+* [with S3 intelligent tiers why we need life cycle policies? to retire yes we may need but tiers can be automatically managed with S3 intelligent tier - Course: AWS Certified Solutions Architect Associate SAA-C02](https://acloud.guru/forums/aws-csa-2019/discussion/-LduPJO_xzZ6TCO5aoqT/with%20S3%20intelligent%20tiers%20why%20we%20need%20life%20cycle%20policies%3F%20%20to%20retire%20yes%20we%20may%20need%20but%20tiers%20can%20be%20automatically%20managed%20with%20S3%20intelligent%20tier)
 
 ## Verify checksum
 
