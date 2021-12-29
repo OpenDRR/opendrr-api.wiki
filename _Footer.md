@@ -5,7 +5,7 @@ Wikis:
 |
 opendrr-api
 |
-[opendrr-platform](https://github.com/OpenDRR/opendrr-platform/wiki)
+[opendrr](https://github.com/OpenDRR/opendrr/wiki)
 |
 [python-env](https://github.com/OpenDRR/python-env/wiki)
 |
