@@ -12,8 +12,29 @@ To check the current version:
 
 ```console
 $ docker run -it --rm ghcr.io/opendrr/python-env:1.2.4 /bin/bash
-root@ca0b76f05dc8:/# pg_dump --version
+root@7590c28af180:/# pg_dump --version
 pg_dump (PostgreSQL) 14.5 (Debian 14.5-1.pgdg110+1)
+root@7590c28af180:/# dpkg -l postgresql-client
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name              Version          Architecture Description
++++-=================-================-============-=====================================================
+ii  postgresql-client 14+243.pgdg110+1 all          front-end programs for PostgreSQL (supported version)
+```
+
+After replacing `'deb http://apt.postgresql.org/pub/repos/apt/ bullseye-pgdg main 14'` with `'deb http://apt.postgresql.org/pub/repos/apt/ bullseye-pgdg main 15'` in OpenDRR/python-env Dockerfile (or in /etc/apt/sources.list.d/pgdg.list inside the container) and upgrading postgresql-client, we get, for example (on 2022-12-29):
+
+```console
+# pg_dump --version
+pg_dump (PostgreSQL) 15.1 (Debian 15.1-1.pgdg110+1)
+# dpkg -l postgresql-client
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name              Version          Architecture Description
++++-=================-================-============-=====================================================
+ii  postgresql-client 15+246.pgdg110+1 all          front-end programs for PostgreSQL (supported version)
 ```
 
 ## 'ServerManager' object has no attribute 'user_info' error in (older) pgAdmin 4
