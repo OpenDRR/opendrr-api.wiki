@@ -14,6 +14,22 @@
     See https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html#verify-key-pair-fingerprints for more information
     including commands for key pairs that were generated elsewhere.
 
+### Converting an SSH2 Public Key to OpenSSH format
+
+```bash
+ssh-keygen -i -f john-doe-public-1-SSH2.pub
+```
+
+### AWS CLI commands for getting EC2 public keys
+
+```bash
+# List all existing keys
+aws ec2 describe-key-pairs
+
+# Quick way to generate entries for appending to ~/.ssh/authorized_keys on target EC2 instance
+aws ec2 describe-key-pairs --include-public-key --key-names john-doe-public jane-doe-public-1 | jq -r '.KeyPairs.[].PublicKey'
+```
+
 ### Miscellaneous (no longer used...)
 
 1. To remove passphrase from an existing SSH key:
