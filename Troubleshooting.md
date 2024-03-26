@@ -65,3 +65,20 @@ pygeoapi-opendrr-1       | ERROR: openapi.yml could not be generated ERROR
 
 1. Check to see if python/config.ini exists.  If not, run copy python/sample_config.ini to python/config.ini
 2. TODO
+
+## get_model_factory_scripts fails with "gzip: stdin: unexpected end of file"
+
+```
+python-opendrr-1  | [add_data.sh:961:main] RUN: get_model_factory_scripts
+python-opendrr-1  |   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+python-opendrr-1  |                                  Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  371k    0  371k    0     0   1272      0 --:--:--  0:04:59 --:--:--  7735
+python-opendrr-1  |
+python-opendrr-1  | gzip: stdin: unexpected end of file
+python-opendrr-1  | tar: Unexpected EOF in archive
+python-opendrr-1  | tar: Unexpected EOF in archive
+python-opendrr-1  | tar: Error is not recoverable: exiting now
+```
+
+Cause: TODO
