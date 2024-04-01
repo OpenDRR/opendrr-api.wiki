@@ -20,4 +20,13 @@ for i in cHazard_beta eDamage ebRisk; do
 done
 
 7zz a -mx9 -mmt=off ebRisk_Canada.7z ebRisk/Canada/*.csv
+
+# Upload as release assets (if doing so manually in shell)
+gh release upload v1.1.0 {cHazard,eDamage,ebRisk}_ProvTerr.7z ebRisk_Canada.7z
 ```
+
+To change:
+
+- [ ] Replace hardcoded `tmp` directory with the use of `mktemp`
+- [ ] Handle `cHazard_beta` in a more generic way?  (maybe)
+- [ ] etc.?
